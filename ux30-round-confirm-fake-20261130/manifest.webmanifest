@@ -1,0 +1,18 @@
+{
+  "id": "./ux30-round-confirm-fake-20261130",
+  "name": "UX30ラウンド確定一覧・架空テスト",
+  "short_name": "UX30確定一覧",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
