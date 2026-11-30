@@ -1,0 +1,18 @@
+{
+  "id": "./ux29-rehab-round-fake-20261130",
+  "name": "UX29リハビリ回診情報・架空テスト",
+  "short_name": "UX29回診情報",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
