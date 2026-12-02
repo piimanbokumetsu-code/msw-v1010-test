@@ -1,0 +1,18 @@
+{
+  "id": "./ux33-fixture-longname-genogram-fake-20261202",
+  "name": "UX33 入力済み・長文氏名・架空ジェノグラム検証",
+  "short_name": "UX33入力済み",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
