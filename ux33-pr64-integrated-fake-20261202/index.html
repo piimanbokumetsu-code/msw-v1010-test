@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="apple-mobile-web-app-title" content="UX33 PR64 架空統合" />
+<meta name="theme-color" content="#0f766e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>UX33 PR #64 統合版・架空患者専用最終テスト</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="stylesheet" href="styles.css?v=jp01-rx046-kana01-20261029" integrity="sha384-D79Yg/jIMjyB3MVcCoIVu85OnQOuDq/qS0457qP92q2g6I3HJQWFxMjQska2dLbt" crossorigin="anonymous" />
+<meta name="application-name" content="MSW-DB" />
+<!-- Disabled in isolated fictional test: no service-worker registration or cache deletion. -->
+<link rel="stylesheet" href="ux10-fixed-tray-drag.css?v=ux11-longpress-20261111-v1" integrity="sha384-NBcIWhH4zpUu544/NqcitP917tMq4neEhTBi0448b0JM0vbU4eTbVjWj8sTaIi54" crossorigin="anonymous" />
+<link rel="stylesheet" href="ux17-hide-reference-panel.css?v=ux17-20261118-v1" />
+<!-- UX21: screen-only viewport containment; print and data code unchanged. -->
+<link rel="stylesheet" href="ux21-screen-viewport.css?v=ux21-20261121-v1" />
+<!-- UX23: styling only for the Journal new-patient entry area. -->
+<link rel="stylesheet" href="ux23-journal-entry-highlight.css?v=ux23-20261125-v1" />
+<!-- UX24: San Therese grouped list only; print styles are unchanged. -->
+<link rel="stylesheet" href="ux24-santherese-history.css?v=ux24-20261125-v1" />
+<!-- UX26: colors only in the existing grouped bed destination selector. -->
+<link rel="stylesheet" href="ux26-bed-picker-occupancy.css?v=ux26-20261126-v1" />
+<!-- UX27 safe re-enable candidate: optional interface, no schema changes. -->
+<link rel="stylesheet" href="ux27-integration.css?v=ux27-failopen-20261127-v2" />
+<!-- UX28: optional patient navigation arrows alongside the patient name. -->
+<link rel="stylesheet" href="ux28-bed-arrows.css?v=ux28-arrows-20261128-v2" />
+<!-- UX29: locally encrypted latest A4 rehab round sheet. No backup changes. -->
+<link rel="stylesheet" href="ux29-rehab.css?v=ux31-memo-pair-20261130-v2" />
+<!-- UX30: daily A4 landscape snapshot, independent of existing morning print. -->
+<link rel="stylesheet" href="ux30-round.css?v=ux30-right-edge-20261130-v2" />
+<link rel="stylesheet" href="ux32-unplaced-tray-display.css?v=ux32-tray-only-20261202-v2" />
+<!-- UX33: round memo beside the basic form, preserving voice input and patient data. -->
+<link rel="stylesheet" href="ux33-round-layout.css?v=ux33-round-layout-20261202-v1" />
+<!-- UX33 FIX01–FIX07: final tested Basic-tab layout (display-only). -->
+<link rel="stylesheet" href="ux33-fix01-compact-genogram.css?v=ux33-fix01-20261202-v1" />
+<link rel="stylesheet" href="ux33-fix02-full-name.css?v=ux33-fix02-20261202-v2-name-kana-ratio" />
+<link rel="stylesheet" href="ux33-fix03-personal-genogram.css?v=ux33-fix03-20261202-v1" />
+<link rel="stylesheet" href="ux33-fix05-toprow-previous-memo.css?v=ux33-fix05-20261202-v1" />
+<link rel="stylesheet" href="ux33-fix06-care-beside-genogram.css?v=ux33-fix06-20261202-v1" />
+<link rel="stylesheet" href="ux33-fix07-care-one-line-remarks-fill.css?v=ux33-fix07-20261202-v1" />
+</head>
+<body>
+<div class="ux27-test-banner" style="padding:9px 12px;background:#fff7d6;color:#5e4400;font-size:12px;font-weight:700">🧪 UX33・PR #64 統合版【架空患者のみ】— 公開テストPINは入力済みです。「ロック解除」を押してください。68人の架空患者とジェノグラムを独立保存領域に初期登録します。実患者の情報・写真・処方・バックアップは絶対に入力・取り込みしないでください。この版は本番mainとは別です。</div>
+<div id="app"><p style="padding:20px">PR #64の架空患者統合テストを読み込んでいます…</p></div>
+<input id="fileInput" type="file" hidden disabled />
+<script src="app.js?v=ux33-pr64-integrated-fake-20261202-v1"></script>
+<script src="rx035-addon.js?v=jp01-rx046-20261028" integrity="sha384-43yEWEVKDSJRCeDWybaeQDaOkmx6CzFSgHE5I1KNHiBR1ICPgDlgJtbSGWzRMF0Y" crossorigin="anonymous"></script>
+<script src="rx036-master-editor.js?v=ux06-drug-return-20261105-v1" integrity="sha384-iXeYApekeWM8YsFX3d0VBmGvX/vFCqCQ5S6ZRYaums0Eaj5UnNri8J/BOXY4FiQz" crossorigin="anonymous"></script>
+<script src="rx037-structured-editor.js?v=jp01-rx046-20261028" integrity="sha384-G01Hj9bcizkG9zxNu5/NLGfCHwyhBOMeq4LRezr0IO/wdxR4F+fJaJt2uv2aSulQ" crossorigin="anonymous"></script>
+<script src="rx038-multiple-originals.js?v=jp01-rx046-20261028" integrity="sha384-Fm46NKMfNtmdYFVHHbaYf7mgG9i6/cssD8zsq6um6iJZlNxNPZ7CcssGCa38w/pJ" crossorigin="anonymous"></script>
+<script src="rx039-layout.js?v=jp01-rx046-20261028" integrity="sha384-pJ2xtlN4YXXpb9SgE/jalFNtxDEscNf2DkeR1KTkpskuR5AP3RIJ1j5vzaRTNRvD" crossorigin="anonymous"></script>
+<script src="rx042-five-line-list.js?v=jp01-rx046-20261028" integrity="sha384-KycubzVOgBx9RWKvrF6VSQnzrjfQsxAOCjCjzeCFq2hHqMu273eOUimYPZOCV4PZ" crossorigin="anonymous"></script>
+<script src="rx043-compact-editor.js?v=jp01-rx046-20261028" integrity="sha384-uIzS9/c28x0YQ6PrWgo8Eam4EBz4V7GKN3Y7G3EpnqIwTQG+t0IqK/1InehOp2E2" crossorigin="anonymous"></script>
+<script src="rx048-master-clean-layout.js?v=rx048-compact-20261118-v1"></script>
+<script src="rx049-category-filter.js?v=rx049-category-search-20261118-v1"></script>
+<script src="rx045-patient-brand-search.js?v=jp01-rx046-20261028" integrity="sha384-dW8u+En1eJ2LIYxLlZpJD0+aYIN3Ki+KV1Ix2oPxl6N7e8X84s6j20UOAK9MhHmP" crossorigin="anonymous"></script>
+<script src="rx046-strength-sort.js?v=jp01-rx046-20261028" integrity="sha384-wcuLARpAvfXVkSqW+Yrtsnxh//xVT11bOX+jvzatp6WaH5DkPqbJ1jAYL8tS1rkq" crossorigin="anonymous"></script>
+<script src="rx047-drug-master-backup.js?v=rx047-litev01-20261031" integrity="sha384-lW4/24xdEBq1ntAS85k03witZ6b16w3vljhXazNoD9mHGWoONcH2jPnfdc2tjWHr" crossorigin="anonymous"></script>
+<script src="ux05-drug-review-progress.js?v=ux05-review-20261104-v1" integrity="sha384-kH1JySv7ULt3hXoVwlkOEAgxA8J/0GBkVeoAXq2IiePCAbAUbQ/aw/vh2zfErGMg" crossorigin="anonymous"></script>
+<script src="kana02-core.js?v=kana03-20261031-coverage1" integrity="sha384-VuaIIgHqAqcz0lRIIUN5I05Oz+/1ETxwG9zR/7Q+MGBvi+m6ElRW2DEN0WsueOqp" crossorigin="anonymous"></script>
+<script src="kana02-addon.js?v=kana02-20261031-anon-diagnostic1" integrity="sha384-RpstLS0ECdCf3bKz5VrFVBMNrPIYkoVEsgOSnBkA4ffnAzu8dC5fCaeDuo2EhjYg" crossorigin="anonymous"></script>
+<script src="kana05-new-patient-ime.js?v=kana05-new-ime-dev-20261102" integrity="sha384-dnFNH7z/1Rj4CNnc6lY5FCcJ8ok6qyn1zIXDmSVbNQTxGHvJLQ+RNvmiurQMjWD2" crossorigin="anonymous"></script>
+<script src="ptb01-patient-text-backup.js?v=ptb01-dev1-20261102" integrity="sha384-lfKnjG8af4gjJ0DrnkxvLzIcMPzuPc8gFfydUJ2xBFsmyMmVoyWLvywBkbCrqSal" crossorigin="anonymous"></script>
+<script src="ptb02-backup-inspector.js?v=ptb02-verify-v1-20261102" integrity="sha384-oE+jXvPv9lej3VphYOBtnKUixDNx0oKGQK3bb/07F1G1CDUK9itgcNgWgal4GBB1" crossorigin="anonymous"></script>
+<script src="ux01-scroll-return.js?v=ux01-scroll-ux28-20261128-v1" integrity="sha384-g3P49cJbfV4XCNZnmufXjdj0q8ABAHuife8kyWckAb04bUZSgS7kfMJxaZfJ+P1v" crossorigin="anonymous"></script>
+<script src="ux02-journal-discharge.js?v=ux02-journal-discharge-20261104-v1" integrity="sha384-mitTfat6H5tttb/e09mVVxgSGftLjkDPpr5/rQ2hhKAe5+Xlfak2ukjm6ikHT9Gr" crossorigin="anonymous"></script>
+<script src="ux03-journal-patient-view.js?v=ux03-journal-patient-view-20261104-v1" integrity="sha384-cixzayXH/f3TMV/uebxr//HQngu/5PQ7b+/k1JsYYG2u7Bu3yaaqxeXNXgRR0tjb" crossorigin="anonymous"></script>
+<script src="ux07-morning-print-fourup.js?v=ux07-fourup-20261105-v1" integrity="sha384-oCjEojOSJ+rzfLHtAKxFw2PukTDnTw1ltsAdHAbo2cPTb3eKsrq5srJh10teL+AR" crossorigin="anonymous"></script>
+<script src="ux08-bed-search-return.js?v=ux08-transfer-return-20261106-v3" integrity="sha384-pTUhTjiKQNm5HiCwxLD3j24aUrU6L9Hop/SxHRzijigKOHpgPSXpOmVfXOVzw7gC" crossorigin="anonymous"></script>
+<script src="ux18-ux10-move-bridge.js?v=ux18-20261119-v1"></script>
+<script src="ux12-tray-visibility.js?v=ux13-20261112-v1"></script>
+<script src="ux18-patient-search-destination.js?v=ux18-compact-20261119-v2"></script>
+<script src="ux14-journal-scan-hide.js?v=ux14-20261113-v1"></script>
+<script src="ux15-discharge-doctor.js?v=ux15-20261118-v1"></script>
+<script src="ux16-journal-entry-scroll.js?v=ux16-20261118-v1"></script>
+<script src="ux19-dose-schedule.js?v=rx050-20261121-v1"></script>
+<script src="ux17-patient-med-layout.js?v=ux17-20261118-v1"></script>
+<script src="ux17-medication-compact-list.js?v=ux19-quantity-20261120-v1"></script>
+<script src="ux17-existing-medication-edit.js?v=ux19-edit-20261120-v1"></script>
+<script src="ux17-generic-choices.js?v=ux17-20261118-v1"></script>
+<script src="ux17-selection-wizard.js?v=rx050-20261121-v1"></script>
+<script src="ux17-prescription-print.js?v=ux19-print-20261120-v1"></script>
+<script src="ux20-inline-print-return.js?v=ux20-morning-print-cssfix-20261120-v3"></script>
+<script src="ux20-native-share-prescription.js?v=ux20-native-share-20261120-v1"></script>
+<script src="ux20-direct-airprint-primary.js?v=ux20-direct-primary-20261120-v1"></script>
+<!-- UX21: run only at boot and physical orientation changes. -->
+<script src="ux21-orientation-guard.js?v=ux21-20261121-v1"></script>
+<!-- RX050: add optional master review navigation after drug search and wizard. -->
+<script src="rx050-master-link.js?v=rx050-20261121-v1"></script>
+<!-- UX23: remove only obsolete prescription-print toolbar buttons after direct AirPrint binding. -->
+<script src="ux23-print-cleanup.js?v=ux23-20261125-v1"></script>
+<!-- UX24: attach meeting-list presentation and encrypted dated-note append after other list addons. -->
+<script src="ux24-santherese-history.js?v=ux24-20261125-v1"></script>
+<!-- UX26: add occupancy highlighting to the existing bed picker; keep selection/save unchanged. -->
+<script src="ux26-bed-picker-occupancy.js?v=ux26-20261126-v1"></script>
+<!-- UX27: encrypted rounds notes; any optional UI error must not block patient listing. -->
+<script src="ux27-host.js?v=ux27-failopen-20261127-v2"></script>
+<script src="ux27-integration.js?v=ux27-native-voice-one-tap-20261128-v1"></script>
+<!-- UX28: save safely before stepping through occupied beds. -->
+<script src="ux28-bed-arrows.js?v=ux28-arrows-20261128-v2"></script>
+<!-- UX29: optional A4 rehab round information photo (stored locally only). -->
+<script src="ux29-rehab.js?v=ux31-memo-pair-20261130-v2"></script>
+<!-- UX30: locally encrypted immutable round snapshots, 30-day retention. -->
+<script src="ux30-round.js?v=ux30-first-preview-20261130-v3"></script>
+<script src="ux32-unplaced-tray-display.js?v=ux32-tray-only-20261202-v2"></script>
+<!-- UX33: optional visual layout only; load after the existing UX27 memo and UX32 tray. -->
+<script src="ux33-round-layout.js?v=ux33-round-layout-20261202-v1"></script>
+<!-- UX33 FIX01–FIX07: render wrappers must stay in this order. -->
+<script src="ux33-fix01-compact-genogram.js?v=ux33-fix01-20261202-v1"></script>
+<script src="ux33-fix02-full-name.js?v=ux33-fix02-20261202-v1"></script>
+<script src="ux33-fix03-personal-genogram.js?v=ux33-fix03-20261202-v1"></script>
+<script src="ux33-fix04-doctor-diagnosis-top.js?v=ux33-fix04-20261202-v1"></script>
+<script src="ux33-fix05-toprow-previous-memo.js?v=ux33-fix05-20261202-v1"></script>
+<script src="ux33-fix06-care-beside-genogram.js?v=ux33-fix06-20261202-v1"></script>
+<script src="ux33-fix07-care-one-line-remarks-fill.js?v=ux33-fix07-20261202-v1"></script>
+</body>
+</html>

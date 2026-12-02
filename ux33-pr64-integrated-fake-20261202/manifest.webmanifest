@@ -1,0 +1,18 @@
+{
+  "id": "./ux33-pr64-integrated-fake-20261202",
+  "name": "UX33 PR #64 統合版・架空患者確認",
+  "short_name": "UX33 PR64架空",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
