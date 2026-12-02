@@ -3,7 +3,7 @@
  */
 @media screen{
  #modal .ux33-fix02-ready .basic-information .basic-r2{
-  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.48fr)!important;
   align-items:start;
  }
  #modal .ux33-fix02-ready .basic-r2 > .basic-field{
@@ -33,7 +33,7 @@
  }
  @media(max-width:690px){
   #modal .ux33-fix02-ready .basic-information .basic-r2{
-   grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;
+   grid-template-columns:minmax(0,.92fr) minmax(0,1.48fr)!important;
   }
  }
 }
