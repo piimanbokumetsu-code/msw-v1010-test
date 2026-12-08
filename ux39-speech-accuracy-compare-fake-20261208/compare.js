@@ -2,7 +2,7 @@
 'use strict';
 const ORIGIN='https://piimanbokumetsu-code.github.io';
 const PATH='/msw-v1010-test/ux39-speech-accuracy-compare-fake-20261208/';
-const allowed=location.origin===ORIGIN&&(location.pathname===PATH||location.pathname===PATH+'index.html');
+let allowed=location.origin===ORIGIN&&(location.pathname===PATH||location.pathname===PATH+'index.html');
 const $=id=>document.getElementById(id);
 const REF='退院支援について相談しました。介護保険の申請状況を確認し、ケアマネジャーとの連絡を進めます。';
 const TERMS=['退院支援','介護保険','申請状況','ケアマネジャー'];
