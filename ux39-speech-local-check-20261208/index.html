@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>UX39 音声認識の端末内処理チェック</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;color:#142c42;background:#f4f7fc}
+*{box-sizing:border-box}body{margin:0}main{max-width:680px;padding:18px 15px 70px;margin:auto}
+h1{font-size:24px;line-height:1.35}h2{font-size:17px}
+.card{background:white;border:1px solid #d9e4ef;border-radius:15px;padding:17px;margin:14px 0}
+.warning{border-color:#efcf85;background:#fffaf0}
+small{color:#567}p{line-height:1.75}
+button{width:100%;min-height:52px;padding:12px;border:0;border-radius:12px;background:#235cb4;color:white;font-size:17px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.55}
+strong{color:#274c76}#status{padding:12px;background:#eff5ff;border-radius:10px;min-height:70px;white-space:pre-wrap;line-height:1.7}
+#status[data-level="warning"]{background:#fff3e3}#status[data-level="success"]{background:#e8f6eb}
+code{font-size:12px;color:#455768;overflow-wrap:anywhere}
+</style>
+<script defer src="./check.js?v=ux39-20261208-v1"></script>
+</head>
+<body><main>
+<small>UX39 / 架空テスト・安全確認 / 2026-12-08</small>
+<h1>🎤 音声認識は端末内で処理できる？</h1>
+<div class="card warning"><strong>患者情報は使わない</strong><p>このチェックはマイクを起動せず、何も話さずにiPadのブラウザ機能だけを調べます。患者データやアプリの保存領域へアクセスしません。</p></div>
+<div class="card">
+<h2>一度タップするだけ</h2>
+<p>Safariで音声認識を端末内だけに制限できるか、日本語の端末内認識が利用できるか確認します。結果は画面内だけで表示されます。</p>
+<button type="button" id="check">端末内処理の対応状況を確認</button>
+<p id="status" role="status" aria-live="polite">未確認</p>
+<p><small>結果をチャッピーに教えてね。文字起こしはせず、病院の患者情報も入力しません。</small></p>
+</div>
+<div class="card">
+<h2>判定の考え方</h2>
+<p>「端末内処理を強制できない」と出た場合は、ブラウザが外部サービスを使う可能性を排除できません。「強制できる」と出ても、実際の患者情報を扱うための病院側の情報管理上の確認は別途必要です。</p>
+</div>
+<small>本番MSW患者管理ソフトとは別の独立ページ。録音・アップロード・保存・解析サービス・識別情報の収集機能はありません。</small>
+</main></body></html>
