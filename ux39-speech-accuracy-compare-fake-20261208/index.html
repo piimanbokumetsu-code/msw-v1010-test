@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; frame-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>UX39｜音声入力の認識精度比較（架空文章）</title>
+<link rel="stylesheet" href="./style.css?v=ux39-accuracy-20261208-v1">
+<script defer src="./compare.js?v=ux39-accuracy-20261208-v1"></script></head><body>
+<main>
+<div class="eyebrow">UX39 / iPad mini・Safari / 架空テスト専用</div>
+<h1>🎤 音声入力の認識精度比較</h1>
+<section class="card warning"><strong>患者情報は絶対に話さないでください。</strong><p>SafariのWeb音声認識は外部サービスを使う可能性があります。下の固定された架空の文章だけを読み上げてね。アプリによる録音・データ保存・送信・解析サービス利用は行いません（Web音声認識機能による処理は別です）。</p></section>
+<section class="card">
+<h2>両方で読む文章（まったく同じ文章）</h2>
+<blockquote id="reference">退院支援について相談しました。介護保険の申請状況を確認し、ケアマネジャーとの連絡を進めます。</blockquote>
+<p class="hint">途中で止めず、普段の回診に近い速さで1回ずつ読んでね。今回の目的は専門用語の聞き間違い比較。6秒沈黙のテストはすでに合格済みだから繰り返さないよ。</p>
+</section>
+<section class="card">
+<h2><span class="step">1</span> チャッピー版・連続認識</h2>
+<p class="hint">まずWi-Fiオンで「🎤 認識開始」を押し、上の文章を話してから「■ 停止」。途中候補が変わっても、そのまま読んでね。</p>
+<div class="controls"><button type="button" id="start" class="primary">🎤 認識開始</button><button type="button" id="stop" disabled>■ 停止</button></div>
+<p id="webStatus" role="status" aria-live="polite">準備完了</p>
+<div class="fieldlabel">確定した文章</div><div id="webFinal" class="result" aria-live="polite">（まだありません）</div>
+<div class="fieldlabel">途中候補（未確定）</div><div id="webInterim" class="result interim">（まだありません）</div>
+</section>
+<section class="card">
+<h2><span class="step">2</span> Apple標準の音声入力</h2>
+<p class="hint">Safariの認識が終わったら、<strong>機内モード＋Wi-Fiオフ</strong>にしてこのページに戻ってね。下の入力欄をタップし、<strong>Appleキーボード側のマイク</strong>で同じ文章を読む。手で修正せず、そのまま比較してね。</p>
+<label class="fieldlabel" for="appleInput">Apple標準で入力された文章</label>
+<textarea id="appleInput" rows="4" placeholder="ここをタップ → Appleキーボードのマイクで架空文章を読み上げる" spellcheck="false"></textarea>
+<p class="hint">オフラインで試すと、少なくともネットワーク通信を使わない条件での認識精度を確認できるよ。Safariに戻っても画面が残っているか確認してね。終了したら通信設定を元に戻してOK。</p>
+</section>
+<section class="card">
+<h2><span class="step">3</span> 結果を比較</h2>
+<button type="button" id="compare" class="primary">認識結果を比べる</button>
+<div id="comparison" class="comparison" role="status" aria-live="polite">両方の文章が揃ったら、上のボタンで比較できるよ。</div>
+<p class="hint">比較は句読点・空白を除いた文字の一致度と、専門用語4語の一致数を表示する目安。医学的な正確性や本番での精度を保証する点数ではないよ。</p>
+</section>
+<footer>独立した架空テスト画面。患者データベース・写真・バックアップ・PINにはアクセスしません。ページを閉じると入力内容は消えます。URLの公開テスト用コードは、実患者情報の入力を想定していません。</footer>
+</main></body></html>
