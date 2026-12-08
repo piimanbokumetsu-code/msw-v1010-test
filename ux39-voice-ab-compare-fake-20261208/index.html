@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>UX39｜音声認識 A/B比較・架空テスト</title>
+<link rel="stylesheet" href="./styles.css?v=ux39-20261208-v1">
+<script src="./app.js?v=ux39-20261208-v1" defer></script>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">MSW TEST / UX39 / 2026-12-08</div>
+<h1>🎤 音声認識 A/B比較テスト</h1>
+<p class="sub">「従来方式」と「連続認識方式」を比較。実際の患者管理アプリとは完全に分離した、架空の言葉だけを話す専用画面です。</p>
+</header>
+<section class="card warning" aria-label="注意事項">
+<strong>⚠️ 架空の文章だけを話してください</strong>
+<p>実在する患者名、病名、ID、住所、診療内容は絶対に話さないでください。ブラウザの音声認識が外部サービスを使う可能性があります。このページ自体には、患者データの読み書き、録音ファイルの保存、通信送信、バックアップ操作はありません。</p>
+</section>
+<section class="card">
+<h2><span class="step">1</span> 同じ例文を2回話す</h2>
+<div class="example">「今日は予定を確認しました。」<br>（ここで約3秒間、黙って考える）<br>「午後にもう一度連絡します。」</div>
+<p class="note">2方式とも、できるだけ同じ話す速さ・同じ間の長さで試してね。ワイヤレスマイクも普段と同じように使ってOK。</p>
+</section>
+<section class="card">
+<h2><span class="step">2</span> 方式を選んで開始</h2>
+<div class="modes" role="group" aria-label="音声認識方式を選択">
+<button class="mode" type="button" data-mode="once" aria-pressed="true">① 従来方式<span>continuous = false</span></button>
+<button class="mode" type="button" data-mode="continuous" aria-pressed="false">② 連続認識方式<span>continuous = true</span></button>
+</div>
+<p class="note">どちらも日本語・途中候補あり・第一候補のみ。<strong>連続認識の設定だけを変えて</strong>比較します。端末内音声認識を選べる場合は両方式とも端末内処理を希望します。</p>
+<div class="controls">
+<button class="primary" type="button" id="start">🎤 認識開始</button>
+<button class="stop" type="button" id="stop" disabled>■ 停止</button>
+<button class="secondary" type="button" id="clear">結果を消去</button>
+</div>
+<p id="liveStatus" role="status" aria-live="polite">準備中…</p>
+<p id="unsupported" role="alert"></p>
+<p class="note">選択中：<strong id="chosen">従来方式</strong>。認識が自動終了したら、そのままもう一方の方式も試してね。停止ボタンを押さなくても自動終了することがあります。</p>
+</section>
+<section class="card">
+<h2><span class="step">3</span> 結果を見比べる</h2>
+<p class="note">結果はこのページを開いている間だけ表示。再読み込み・ページを閉じると消えます。文章をコピーしてチャットへ送る必要もありません。</p>
+<div class="grid">
+<section class="result" aria-labelledby="onceTitle">
+<h3 id="onceTitle">① 従来方式</h3><p class="detail">現行アプリと同じ基本設定</p>
+<div class="k">確定した文章</div><div class="recognition" id="onceFinal">（まだありません）</div>
+<div class="k">途中の候補（確定前）</div><div class="recognition interim" id="onceInterim">（まだありません）</div>
+<dl><dt>最初の文字まで</dt><dd id="onceFirstCandidate">—</dd>
+<dt>最初の確定まで</dt><dd id="onceFirstFinal">—</dd>
+<dt>終了まで</dt><dd id="onceDuration">—</dd>
+<dt>途中候補の変化</dt><dd id="onceRevisions">—</dd>
+<dt>終了した理由</dt><dd id="onceEnding">未実施</dd>
+<dt>エラー</dt><dd id="onceError">—</dd></dl>
+</section>
+<section class="result" aria-labelledby="continuousTitle">
+<h3 id="continuousTitle">② 連続認識方式</h3><p class="detail">continuous だけ変更</p>
+<div class="k">確定した文章</div><div class="recognition" id="continuousFinal">（まだありません）</div>
+<div class="k">途中の候補（確定前）</div><div class="recognition interim" id="continuousInterim">（まだありません）</div>
+<dl><dt>最初の文字まで</dt><dd id="continuousFirstCandidate">—</dd>
+<dt>最初の確定まで</dt><dd id="continuousFirstFinal">—</dd>
+<dt>終了まで</dt><dd id="continuousDuration">—</dd>
+<dt>途中候補の変化</dt><dd id="continuousRevisions">—</dd>
+<dt>終了した理由</dt><dd id="continuousEnding">未実施</dd>
+<dt>エラー</dt><dd id="continuousError">—</dd></dl>
+</section>
+</div>
+</section>
+<footer>UX39 独立架空テスト ｜ GitHub Pages ｜ 本番の患者・薬情・写真・バックアップ・PIN・印刷機能にはアクセスしません。結果はページ内メモリーだけで表示します。計測時間はブラウザのイベント発生時刻をもとにした目安で、認識精度や通信時間を保証するものではありません。</footer>
+</main>
+</body>
+</html>
