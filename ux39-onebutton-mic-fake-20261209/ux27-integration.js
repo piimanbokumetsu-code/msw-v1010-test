@@ -30,7 +30,7 @@ function ux39SetMicState(state='idle'){
  button.dataset.micState=state;
  button.setAttribute('aria-pressed',state==='active'||state==='stopping'?'true':'false');
  const label=button.querySelector('.ux39-voice-label');
- if(label)label.textContent=state==='active'?'認識中・タップで停止':state==='stopping'?'停止処理中…':'音声入力';
+ if(label)label.textContent=state==='active'?'REC':state==='stopping'?'停止中…':'音声入力';
  button.setAttribute('aria-label',state==='active'?'音声認識中。タップして停止':state==='stopping'?'音声認識を停止しています':'音声入力を開始');
  button.disabled=!SR||state==='stopping';
 }
