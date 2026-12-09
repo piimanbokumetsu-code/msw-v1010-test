@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UX40 その他・未配置の紫色判定｜架空患者テスト</title>
+<style>html{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#244047;background:#f5faf9}body{margin:0;padding:14px;min-height:100vh}.test-wrap{max-width:850px;margin:auto}h1{font-size:20px;color:#135e56;margin:0 0 10px}p{font-size:14px;line-height:1.7} .caption{background:#fff;border:1px solid #c2d9d5;border-radius:10px;padding:12px;margin-top:14px}.caption b{display:block;margin-bottom:5px}.legend{display:flex;gap:10px;flex-wrap:wrap}.legend span{font-size:13px}.purple{color:#8156c5;font-weight:bold}.red{color:#c83859;font-weight:bold}.normal{color:#0f766e;font-weight:bold}#testResult{font-weight:bold;color:#1c675f}#testResult[data-pass="no"]{color:#b02735}#ux10Tray{position:static!important;z-index:auto!important;left:auto!important;right:auto!important;bottom:auto!important;max-height:none!important;box-shadow:none!important;border:2px solid #0f766e;border-radius:12px;margin:14px 0;background:#e8f5ef}#ux10Tray .ux10-row{overflow-x:auto;max-height:none;min-height:116px}#ux10Tray .ux10-head{min-height:48px}#ux10Tray .ux10-person{flex:0 0 154px}#ux10Tray .ux10-head .ux10-toggle{display:none}body.ux10-active .shell{padding:0!important}@media print{body{display:none!important}}</style>
+<link rel="stylesheet" href="./ux10-fixed-tray-drag.css?v=ux40-20261209-v1">
+<link rel="stylesheet" href="./ux32-unplaced-tray-display.css?v=ux40-20261209-v1"></head>
+<body><div class="test-wrap"><h1>🧪 UX40 その他・未配置　色分け確認</h1>
+<p><strong>架空患者だけの表示テスト</strong>。本番患者データは読み込まないよ。患者の追加・保存・削除、音声入力、移動操作はできないよ。</p>
+<div class="caption"><b>今回の確認内容</b>
+<div class="legend"><span class="purple">■ 紫：主治医・病名・住所〈市町村〉未入力</span><span class="red">■ 赤：ID未入力（優先）</span><span class="normal">■ 通常：全項目入力済み</span></div>
+<p>下の「その他・未配置」は左右にスクロールできます。A・B・Cは紫、Dは赤、Eは通常色が正解です。</p>
+<p id="testCounts" aria-live="polite">判定準備中</p><p id="testResult" aria-live="polite">自動判定を実行中</p></div>
+<div style="display:none" id="patientList"></div>
+<button id="showAllPatients" aria-pressed="true" hidden type="button">すべて</button>
+<aside id="ux10Tray"><div class="ux10-head"><strong>その他・未配置</strong><span class="ux10-count">架空5人</span><span class="ux10-sub">横にスクロールできます</span><button class="ux10-toggle" type="button" disabled>閉じる</button></div><div class="ux10-row"></div></aside>
+<p class="caption">この画面は表示判定だけを再現しているよ。合格済みの本番マイク操作や患者一覧のテストをやり直す必要はないよ。</p></div>
+<script src="./fixture-bootstrap.js?v=ux40-20261209-v1"></script>
+<script src="./ux32-unplaced-tray-display.js?v=ux40-20261209-v1"></script>
+<script src="./fixture-boot.js?v=ux40-20261209-v1"></script>
+</body></html>
