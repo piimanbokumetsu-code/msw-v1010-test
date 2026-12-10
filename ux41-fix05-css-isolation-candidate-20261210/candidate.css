@@ -1,0 +1,23 @@
+/* UX41-FIX05 — TEST REPOSITORY ONLY. Not a proven fix.
+ * Hypothesis: the original rules switch #tabbody overflow-y from hidden to
+ * auto whenever ANY Basic-tab descendant receives focus. On iPad Safari this
+ * may trigger a second scroll container when the software keyboard opens.
+ *
+ * Scope the override to the UX33 two-column Basic-tab in landscape/tablet
+ * widths only. The basic-information pane remains the scrollable region.
+ * Do not override any input typography, including the production UX41 16px.
+ * Data, autosave, IME, photos, print, PIN and other tabs are untouched.
+ */
+@media screen and (min-width: 691px) {
+  #modal #tabbody.sheetbody.basic-fixed-body.ux33-layout-ready {
+    overflow-y: hidden !important;
+  }
+  #modal #tabbody.sheetbody.basic-fixed-body.ux33-layout-ready:focus-within {
+    overflow-y: hidden !important;
+  }
+  #modal #tabbody.sheetbody.basic-fixed-body.ux33-layout-ready .basic-information {
+    overflow-y: auto;
+  }
+}
+/* Intentionally NO 13px font overrides, no height changes, no rules for
+ * narrow screens or print. */
