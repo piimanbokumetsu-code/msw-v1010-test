@@ -1,0 +1,19 @@
+/* Faithful focus/row comparison; only test controls are extra. */
+#modal .ux41-info{color:#6e6a30;font-size:12px;margin:0}
+#modal .ux41-compare-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#modal .ux41-compare-btn{border:1px solid #a8c4c0;border-radius:8px;background:#fff;padding:6px 9px;color:#16483f;font-size:12px;font-weight:700;min-height:35px}
+#modal .ux41-compare-btn[aria-pressed="true"]{background:#0f766e;color:#fff}
+#modal .ux41-fake-label{font-size:11px;color:#b35f0b}
+#modal .ux41-diag{background:#fff;border:1px solid #a4bdb8;border-radius:9px;padding:10px;min-height:145px}
+#modal .ux41-diag h3{font-size:15px;margin:0 0 7px}
+#modal .ux41-diag p{font-size:12px;line-height:1.55;margin:5px 0}
+#modal .ux41-diag strong{font-size:12px}
+#modal .ux41-brief{font-size:12px;line-height:1.5}
+#modal .basic-r3 input{border:2px solid #9bbdb7}
+#modal .basic-r2 .ux33-fix03-personal{display:flex;flex-direction:column;gap:5px}
+#modal .basic-r2 .ux33-fix03-personal .basic-field{width:100%}
+#modal .basic-r2 .basic-photo-card{align-self:start}
+#modal .ux41-round-placeholder{min-height:170px}
+#modal .ux41-compact-field{margin:0}
+#modal .ux41-brief{margin-bottom:4px}
+@media print{body{display:none!important}}
