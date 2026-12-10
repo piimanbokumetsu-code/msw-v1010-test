@@ -1,0 +1,46 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<title>UX41 主治医・病名入力時のブレ対策｜架空表示テスト</title>
+<link rel="stylesheet" href="./production-layout.css?v=1">
+<link rel="stylesheet" href="./ux41-basic-input-stability.css?v=1">
+<link rel="stylesheet" href="./fixture.css?v=1">
+</head><body>
+<div id="modal" class="modal"><div class="sheet">
+<div class="sheethead">
+ <div><span class="ux41-fakeflag">架空患者専用・保存なし</span><h2>UX41 入力時のブレ対策</h2></div>
+ <div class="spacer"></div>
+ <span id="patientSaveStatus" class="patient-save-status" role="status" aria-live="polite">保存済み（模擬表示）</span>
+</div>
+<div class="tabs"><span class="tab active">基本</span><span class="tab">処方薬（操作不可）</span></div>
+<div class="sheetbody basic-fixed-body ux33-layout-ready ux33-fix01-ready ux33-fix03-ready ux33-fix04-ready ux33-fix05-ready ux33-fix06-ready ux33-fix07-ready" id="tabbody">
+ <div class="basic-dashboard basic-layout-balanced">
+  <div class="basic-layout-switch"><span>入力の動きだけ確認</span><span class="ux41-fakeflag">架空データ・患者保存なし</span></div>
+  <section class="basic-information">
+    <p class="ux41-hint">主治医・病名に架空の文字を入力して確定し、別の欄に移動してみてね。<strong>1文字目でも入力行が上下に伸びないか</strong>が確認ポイントだよ。</p>
+    <div class="basic-form-rows">
+     <div class="basic-row basic-r3">
+      <div class="field basic-field basic-combo"><label for="fixtureDoctor">主治医</label><div class="basic-combo-input"><input id="fixtureDoctor" data-field="主治医" type="text" autocomplete="off" placeholder="例：架空医師"><button type="button" disabled class="basic-combo-arrow" aria-label="候補は使用しません">▾</button></div></div>
+      <div class="field basic-field"><label for="fixtureDiagnosis">病名</label><input id="fixtureDiagnosis" data-field="病名" type="text" autocomplete="off" placeholder="例：架空の病名"></div>
+     </div>
+     <div class="basic-row ux41-fixture-r2">
+      <div class="field basic-field"><label for="fixtureBed">別の入力欄（架空）</label><input id="fixtureBed" type="text" placeholder="ここに移動してみてね"></div>
+      <div class="field basic-field"><label for="fixtureNote">確認用の入力欄</label><input id="fixtureNote" type="text" placeholder="架空の文字"></div>
+     </div>
+    </div>
+  </section>
+  <aside id="ux33RoundColumn" class="ux33-round-column">
+   <section class="ux41-test-panel">
+    <h3>確認ポイント</h3>
+    <p>① 主治医に1文字入力 → ② 漢字確定 → ③ 病名や別の入力欄へ移動。</p>
+    <p>入力欄が上下に広がったり、画面全体が拡大・縮小したりしなければ改善の可能性が高いよ。</p>
+    <p>本番のCSSを反映した<strong>見た目だけのテスト</strong>。入力内容は保存・送信されないよ。</p>
+    <div class="ux41-banner" id="testSummary">入力欄の高さを検査中</div>
+    <p class="ux41-metrics" id="testMetrics">高さ計測中</p>
+   </section>
+  </aside>
+ </div>
+</div></div></div>
+<script src="./fixture.js?v=1"></script>
+</body></html>
