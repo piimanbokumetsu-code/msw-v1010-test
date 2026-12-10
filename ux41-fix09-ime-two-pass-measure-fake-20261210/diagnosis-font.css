@@ -1,0 +1,7 @@
+/* UX41-FIX06: fictional test only, changes diagnosis typography alone. */
+@media screen {
+ body.ux41-diagnosis-13 #modal #tabbody.basic-fixed-body .basic-information .basic-r3 input[data-field="病名"] {
+  font-size: 13px !important;
+  /* Deliberately inherit production line-height, height, padding, overflow. */
+ }
+}
