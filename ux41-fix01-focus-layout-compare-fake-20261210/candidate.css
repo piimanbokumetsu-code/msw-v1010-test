@@ -1,0 +1,19 @@
+/* UX41-FIX01 investigative candidate. Not production. */
+@media screen and (min-width:691px) {
+ body.ux41fix-mode #modal .sheetbody.basic-fixed-body.ux33-layout-ready,
+ body.ux41fix-mode #modal .sheetbody.basic-fixed-body.ux33-layout-ready:focus-within {
+  overflow-x:hidden!important;
+  overflow-y:hidden!important;
+ }
+ body.ux41fix-mode #modal .sheetbody.basic-fixed-body.ux33-layout-ready .basic-information {
+  min-height:0!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+ }
+}
+body.ux41fix-mode #modal .basic-fixed-body .basic-information .basic-r3 {
+ align-items:start!important;
+ height:61px!important;
+ min-height:61px!important;
+ max-height:61px!important;
+}
