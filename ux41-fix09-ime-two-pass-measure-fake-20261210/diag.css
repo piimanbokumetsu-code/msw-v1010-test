@@ -1,0 +1,6 @@
+/* UX41-FIX09 isolated measurement presentation only. */
+.ux41-diag-record{margin-top:12px;padding:8px;border:1px solid #a3bac3;border-radius:7px;background:#f9fcfc}
+.ux41-diag-reset{font-size:13px;padding:7px 9px;border:1px solid #87a7af;border-radius:7px;background:#e9f7f5;color:#184b4b}
+.ux41-diag-log{max-height:240px;overflow:auto;font-size:11px;line-height:1.45;font-variant-numeric:tabular-nums}
+.ux41-diag-log div{padding:4px 2px;border-bottom:1px solid #dbe9e8;overflow-wrap:anywhere}
+#diagSummary{font-size:12px;font-weight:700;white-space:normal}
