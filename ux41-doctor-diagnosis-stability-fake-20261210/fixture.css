@@ -8,6 +8,8 @@ html,body{height:100%;margin:0}
 #modal .basic-r3 .basic-field input{background:#fff}
 #modal #tabbody .ux41-fixture-r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 #modal .ux33-round-column .ux41-test-panel{padding:13px;border:1px solid #b4d3d1;border-radius:10px;background:#fff}
+/* Move-to-next-field targets in this fictional test are also 16px to avoid separate native zoom. */
+#modal #tabbody .ux41-fixture-r2 input{font-size:16px!important;line-height:20px!important;height:38px!important;min-height:38px!important;box-sizing:border-box!important}
 #modal .ux41-hint{margin:0 0 8px;font-size:13px;line-height:1.55}
 #modal .ux41-test-panel p{font-size:13px;line-height:1.6}
 #modal .ux41-metrics{font-size:13px;color:#165950;font-weight:bold}
