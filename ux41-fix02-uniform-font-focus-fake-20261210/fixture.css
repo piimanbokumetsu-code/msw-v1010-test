@@ -1,0 +1,13 @@
+/* FIXTURE ONLY: Do not override production form geometry. */
+.ux41-modebuttons{display:flex;gap:4px;flex-wrap:nowrap;align-items:center}
+.ux41-modebutton{border:1px solid #a2c6b9;border-radius:7px;min-height:31px;padding:4px 6px;background:#fff;color:#165345;font-weight:bold;font-size:11px;white-space:nowrap}
+.ux41-modebutton[aria-pressed="true"]{background:#0f766e;color:#fff}
+.ux41-diagnostic{background:#fff;border:1px solid #b2c8c7;border-radius:10px;padding:10px}
+.ux41-diagnostic h3{margin:0 0 6px;font-size:14px}
+.ux41-diagnostic p{font-size:12px;line-height:1.45;margin:5px 0}
+#ux41ModeLabel{font-weight:700}
+.ux41-empty-preview{display:grid!important;place-items:center;color:#607578;background:#f5f7f7}
+.ux41-fake-panel{min-width:0}
+#ux41Event{font-size:11px!important;color:#4c6262}
+@media(max-width:690px){.ux41-modebuttons{flex-wrap:wrap}}
+@media print{body{display:none!important}}
