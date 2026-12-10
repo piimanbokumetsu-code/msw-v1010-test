@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+<title>UX41-FIX10｜匿名の本番位置診断UIの操作検証（架空）</title>
+<link rel="stylesheet" href="../ux41-fix09-ime-two-pass-measure-fake-20261210/production.css?v=1" />
+<link rel="stylesheet" href="../ux41-fix09-ime-two-pass-measure-fake-20261210/fixture.css?v=1" />
+<link rel="stylesheet" href="../ux41-fix09-ime-two-pass-measure-fake-20261210/diagnosis-font.css?v=1" /><link rel="stylesheet" href="./diagnostic.css?v=1" />
+</head>
+<body class="ux41-diagnosis-13">
+<div id="modal" class="modal"><div class="sheet">
+ <div class="sheethead">
+  <div class="patient-sheet-title">
+   <h2>UX41-FIX10 架空患者テスト</h2>
+   <div class="notice">位置診断UIの安全確認／架空患者・保存・通信なし</div>
+  </div>
+  <div class="spacer"></div>
+  <span id="patientSaveStatus" role="status" aria-live="polite" class="patient-save-status" data-state="saved">保存済み（模擬）</span>
+ </div>
+ <div class="tabs" role="group"><span class="tab active">基本</span><span class="tab">処方薬（模擬）</span><span class="tab">家族・介護（模擬）</span><span class="tab">ADL（模擬）</span><span class="tab">退院支援（模擬）</span><span class="tab">経過記録（模擬）</span></div>
+ <div id="tabbody" class="sheetbody basic-fixed-body ux33-layout-ready ux33-fix01-ready ux33-fix02-ready ux33-fix03-ready ux33-fix04-ready ux33-fix05-ready ux33-fix06-ready ux33-fix07-ready">
+  <div class="basic-dashboard basic-layout-balanced">
+   <div class="basic-layout-switch">
+    <span>架空テスト・保存なし</span>
+    <span>病名13px・主治医16px・高さ38px固定（現在の本番CSS相当）</span>
+   </div>
+   <section class="basic-information" aria-label="架空患者の基本情報">
+    <div class="basic-form-rows">
+     <div class="basic-row basic-r1">
+      <div class="field basic-field"><label>ベッド番号</label><button class="btn secondary basic-bed-picker" type="button">架空101-1 ▾</button></div>
+      <div class="field basic-field"><label>ＩＤ</label><input type="text" value="999999" data-field="ＩＤ" readonly /></div>
+      <div class="field basic-field"><label>入院日</label><input type="date" value="2026-12-10" readonly /></div>
+      <div class="field basic-field"><label>入院日数</label><div class="basic-readonly" id="basicAdmissionDays">1日</div></div>
+      <div class="field basic-field"><label>入院元</label><input type="text" value="架空施設" readonly /></div>
+     </div>
+     <div class="basic-row basic-r3" id="ux41TargetRow">
+      <div class="field basic-field basic-combo" data-basic-combo="主治医">
+       <label for="ux41Doctor">主治医</label>
+       <div class="basic-combo-input"><input type="text" id="ux41Doctor" data-field="主治医" aria-label="主治医" autocomplete="off" placeholder="自由入力で架空の医師名" /><button type="button" class="basic-combo-arrow" id="ux41DoctorOpen" aria-label="架空の主治医候補を開く">▾</button></div>
+      </div>
+      <div class="field basic-field"><label for="ux41Diagnosis">病名</label><input type="text" id="ux41Diagnosis" data-field="病名" aria-label="病名" placeholder="架空の病名" /></div>
+     </div>
+     <div class="basic-row basic-r2">
+      <div class="ux33-fix03-personal">
+       <div class="field basic-field"><label for="ux41Name">氏名</label><input type="text" id="ux41Name" data-field="氏名" value="架空患者A" /></div>
+       <div class="field basic-field"><label for="ux41Kana">フリガナ</label><input type="text" id="ux41Kana" data-field="フリガナ" value="カクウカンジャ" /></div>
+       <div class="ux33-fix03-address-line">
+        <div class="field basic-field basic-combo"><label for="ux41City">住所</label><div class="basic-combo-input"><input type="text" id="ux41City" data-field="市町村" value="架空町" /><button class="basic-combo-arrow" type="button" disabled>▾</button></div></div>
+        <div class="field basic-field"><label for="ux41Family">家族構成</label><input type="text" id="ux41Family" data-field="家構" value="2同" /></div>
+       </div>
+       <div class="ux33-fix06-care-line">
+        <div class="field basic-field basic-combo"><label>介護度</label><div class="basic-combo-input"><input type="text" data-field="介護度" value="要介護2" readonly /><button class="basic-combo-arrow" type="button" disabled>▾</button></div></div>
+        <div class="field basic-field"><label>調査日</label><input type="date" data-field="調査日" value="2026-12-09" readonly /></div>
+       </div>
+      </div>
+      <section class="basic-photo-card ux33-fix01-genogram">
+       <div class="basic-card-title"><strong>ジェノグラム</strong><span>架空表示</span></div>
+       <div class="basic-gen-preview ux41-empty-preview">画像なし</div>
+      </section>
+     </div>
+     <div class="basic-row basic-r5"><div class="field basic-field"><label>介護情報</label><textarea rows="2" data-field="介護情報" placeholder="架空の入力"></textarea></div></div>
+     <div class="basic-row basic-r6"><div class="field basic-field"><label>入院元（模擬配置済み）</label><input type="text" value="架空施設" readonly /></div></div>
+     <div class="basic-row basic-r7"><div class="field basic-field"><label>備考</label><textarea rows="2" data-field="備考" placeholder="架空の入力"></textarea></div></div>
+    </div>
+    <details class="basic-extra"><summary>その他の既存項目（テストでは入力不要）</summary><p>架空データのみです。</p></details>
+    <p class="basic-private-hint">この画面には実際の患者データはありません。入力内容は保存・送信されません。</p>
+   </section>
+   <aside id="ux33RoundColumn" class="ux33-round-column">
+    <div class="ux27-panel ux41-fake-panel" id="ux27Panel">
+     <h3>回診メモ（表示例）</h3>
+     <label for="ux41Memo">模擬入力欄</label>
+     <textarea id="ux41Memo" placeholder="架空の文字のみ"></textarea>
+     <div class="ux27-controls"><button type="button" disabled>音声入力（無効）</button><button type="button" disabled>記録を追加（無効）</button></div><div class="ux27-status">保存・音声処理は完全に無効です。</div>
+     <details class="ux33-latest-details"><summary>前回の回診メモ（架空）</summary><div class="ux27-latest">架空のメモ</div></details>
+    </div>
+    <section class="ux41-diagnostic">
+     <h3>ブレの観察</h3>
+     <p>右下の「位置診断を開始」をタップしてから架空の病名を入力。別の入力欄に移ったあと「診断結果を表示」をタップして匿名数値を確認します。</p>
+     <p>主治医は候補画面の「自由入力する」から入力できるよ。</p>
+     <p id="ux41ModeLabel">病名13px・入力欄38px。実患者データは含みません。</p>
+     <p id="ux41Metrics" aria-live="polite">画面位置を計測中</p>
+     <p id="ux41Event" aria-live="polite">入力待ち</p>
+     <p>実患者情報はありません。追加の診断機能は入力値・氏名・患者IDを読み取らず、数値のみを画面に表示します。</p>
+    </section></aside>
+  </div>
+ </div>
+</div></div>
+<script src="../ux41-fix09-ime-two-pass-measure-fake-20261210/lifecycle.js?v=1"></script><script src="./diagnostic.js?v=1"></script>
+</body></html>
