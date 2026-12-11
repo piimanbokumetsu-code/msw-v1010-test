@@ -1,0 +1,10 @@
+/* UX41-FIX14: fictional-only, isolate first-row CSS Grid alignment.
+ * Current production ux33-fix05 CSS explicitly uses align-items:end.
+ * Use start on the single top row to test whether growing admission-origin
+ * input moves the four neighbouring field/label boxes. No values or storage.
+ */
+@media screen and (min-width:691px) {
+ #modal #tabbody.basic-fixed-body.ux33-fix05-ready .basic-information .basic-form-rows > .basic-r1 {
+  align-items:start!important;
+ }
+}
