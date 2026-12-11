@@ -1,0 +1,15 @@
+/* UX41-FIX15: fictional trial only. Keep FIX14's top alignment and 13px
+ * text size. Constrain ONLY the first row admission-origin text input box
+ * to the pre-existing minimum 37px; make block layout explicit.
+ * No input values, event handlers, scrolling, storage or print changes.
+ */
+@media screen and (min-width:691px) {
+ #modal #tabbody.basic-fixed-body.ux33-fix05-ready .basic-information .basic-form-rows > .basic-r1 input[data-field="入院元"] {
+  box-sizing:border-box!important;
+  display:block!important;
+  height:37px!important;
+  min-height:37px!important;
+  max-height:37px!important;
+  margin:0!important;
+ }
+}
