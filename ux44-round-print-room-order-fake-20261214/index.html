@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
+<title>UX44 架空テスト：回診メモ印刷の病室順</title>
+<link rel="stylesheet" href="./ux37-round-note-a4.css?v=ux44-20261214-v1">
+<style>
+:root{--line:#d1dee3;--ink:#153540;--brand:#0f766e}
+*{box-sizing:border-box}
+html,body{margin:0;background:#edf4f6;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+main{padding:16px;max-width:760px;margin:auto}
+h1{font-size:19px;margin:0 0 8px}
+p{font-size:14px;line-height:1.65}
+.help{background:#fff;padding:14px;border-radius:10px;border:1px solid #bdd5df}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;margin:14px 0;padding:14px;border-radius:10px}
+.btn{border:0;background:#0f766e;color:#fff;font-size:14px;font-weight:700;padding:11px 13px;border-radius:9px;min-height:44px}
+.btn.secondary{background:#fff;color:#245469;border:1px solid #aac9d4}
+#ux27Date{font-size:16px}
+body.ux37-printing{background:#fff}
+@media print{body:not(.ux37-printing){display:none!important}}
+</style>
+</head>
+<body>
+<main id="main">
+<h1>UX44｜回診メモ印刷の病室順（架空テスト）</h1>
+<div class="help">
+<p><strong>確認すること：</strong>下の「回診メモ印刷」をタップすると、A4印刷プレビューが開き、患者が <strong>201-2 → 202-1 → 203-7 → 205-2 → ICU1-3 → 未配置</strong> の順に並んでいること。</p>
+<p>全員架空です。201-2には2件のメモがあり、同じ患者の中では08:50 → 11:05と時刻順のまま。内容は削除・省略しません。実際の印刷操作は不要です。</p>
+</div>
+<div class="toolbar">
+  <label for="ux27Date">対象日付</label><input type="date" id="ux27Date">
+  <button type="button" class="btn secondary" id="print">朝一患者一覧を印刷（ここでは操作しない）</button>
+  <button type="button" class="btn secondary" id="printFourup" disabled>旧4分割</button>
+</div>
+<p>このテストは、<strong>本番と同じUX37印刷処理</strong>を架空患者に接続したものです。保存・バックアップ・患者データの変更はありません。</p>
+</main>
+<script src="./fixture.js?v=ux44-20261214-v1"></script>
+<script src="./ux37-round-note-a4.js?v=ux44-20261214-v1"></script>
+</body></html>
