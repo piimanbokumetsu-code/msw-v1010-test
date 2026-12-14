@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<meta name="robots" content="noindex,nofollow">
+<title>UX42｜最新の回診メモをタップして直す（架空実機）</title>
+<link rel="stylesheet" href="../ux37-round-notes-print-fake-20261207/ux37-round-note-a4.css">
+<link rel="stylesheet" href="./ux42-latest-note-edit.css?v=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f6;color:#183a48;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+header{padding:15px 16px;background:#fff;border-bottom:1px solid #cddde5}
+h1{font-size:18px;margin:0 0 6px}header p{margin:0;line-height:1.5;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:14px}
+#modal{position:relative;background:#fff;border-radius:13px;border:1px solid #d5e1e6;padding:14px}
+.basic-information{min-height:350px}
+.ux27-panel{padding:14px;background:#f7fcfb;border:2px solid #83cfc0;border-radius:10px}
+.ux27-panel h3{font-size:17px;margin:0 0 9px}
+.ux27-latest{background:#eef5fa;border:1px solid #cfe0e8;border-radius:8px;padding:11px;margin-bottom:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ux27-latest strong,.ux27-latest time{display:block;margin-bottom:5px}
+.ux27-panel label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}
+#ux27Text{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px solid #91aeb8;font-size:16px;resize:vertical}
+.ux27-controls{display:flex;gap:10px;margin-top:10px}
+button{cursor:pointer;touch-action:manipulation}
+.btn{border:0;border-radius:8px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:700;background:#0f766e;color:white}
+.btn.secondary{border:1px solid #b5c9d0;background:#fff;color:#31556e}
+button:disabled{opacity:.5;cursor:not-allowed}
+#ux27Status{font-size:12px;color:#3f6173;background:#f2f7fa;padding:9px;border-radius:7px;line-height:1.5}
+.instructions{font-size:13px;line-height:1.65;margin:0 0 13px;background:#fff;border:1px solid #d5e1e6;border-radius:9px;padding:10px}
+@media print{body{display:none!important}}
+</style>
+</head><body>
+<header><h1>UX42｜最新の回診メモをタップしてその場で修正</h1>
+<p>架空患者だけの安全テスト。実際の患者情報は使用しません。保存・送信・バックアップ操作なし。</p></header>
+<main id="app">
+<div class="instructions">
+<strong>確認手順：</strong> 下の「新しい回診メモ」に架空の文章を入力して「記録を追加」。その後、<strong>「最新の記録」の文章を直接タップ</strong>。キーボードが開いたら書き直し、その場の「変更を保存」を押してね。別画面への移動はありません。
+</div>
+<div id="modal"><div id="tabbody"><div class="basic-information">
+<p><strong>架空201-1　架空 花子</strong></p>
+<section class="ux27-panel" id="ux27Panel"></section>
+</div></div></div>
+</main>
+<script src="../ux42-latest-round-edit-fake-20261214/fixture.js?v=1"></script>
+<script src="./ux42-latest-note-edit.js?v=1"></script>
+</body></html>
