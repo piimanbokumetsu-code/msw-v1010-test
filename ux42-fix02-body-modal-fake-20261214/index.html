@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<title>UX42-FIX02：本番同構造の架空回診メモテスト</title>
+<link rel="stylesheet" href="./ux42-latest-note-edit.css?v=ux42-fix02-20261214-v1">
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;margin:0;background:#edf4f7;color:#173744}
+header{background:white;padding:14px 16px;border-bottom:1px solid #c3d4dd}
+h1{font-size:19px;margin:0 0 6px}p{line-height:1.6}
+main{max-width:750px;margin:0 auto;padding:16px}
+.test-info{padding:14px;background:white;border:1px solid #cbdce4;border-radius:10px;margin-bottom:15px;font-size:14px;line-height:1.65}
+button{cursor:pointer;touch-action:manipulation}
+.btn{border:0;border-radius:8px;padding:11px 14px;min-height:44px;font-size:15px;font-weight:700;background:#0f766e;color:white}
+.btn.secondary{border:1px solid #acc6ce;background:#fff;color:#31576b}
+.btn:disabled{opacity:.4}
+#modal{position:fixed;inset:0;background:#ebf2f6;overflow-y:auto;z-index:100;padding:12px}
+#modal .sheet{max-width:780px;margin:auto;border-radius:12px;border:1px solid #ccdce4;padding:13px;background:#fff}
+#modal .sheethead{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:0 0 15px}
+#modal .basic-information{padding:0}
+#modal .ux27-panel{padding:13px;border:2px solid #83cfc0;border-radius:10px;background:#f7fcfb}
+#modal .ux27-panel h3{margin:0 0 6px;font-size:17px}
+#modal .ux27-help{font-size:12px;margin:0 0 11px}
+#modal .ux27-latest{background:#eef5fa;border:1px solid #cfe0e8;border-radius:8px;padding:11px;margin:8px 0 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#modal .ux27-latest strong,#modal .ux27-latest time{display:block;margin-bottom:5px}
+#modal .ux27-panel label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}
+#modal #ux27Text{display:block;min-height:92px;width:100%;resize:vertical;font-size:16px;padding:8px;border:1px solid #8eb1bf;border-radius:8px}
+#modal .ux27-controls{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}
+#modal .ux27-status{font-size:12px;background:#e9f4f6;padding:8px;border-radius:7px}
+@media print{body{display:none!important}}
+</style>
+</head>
+<body>
+<header><h1>UX42-FIX02｜最新の回診メモを直接修正</h1><p style="font-size:13px;margin:0">本番と同じく、患者情報をメイン画面の外側に開く独立テスト。架空データのみ・保存なし。</p></header>
+<main id="app"><div class="test-info">最初に「架空患者の情報を開く」をタップしてね。その後「最新の記録」にある文章をタップすると、その場でキーボードが出て修正できるか確認しよう。<strong>実際の患者情報は絶対に入力しないでね。</strong></div>
+<button type="button" class="btn" id="ux42OpenFake">架空患者の情報を開く</button></main>
+<script src="./fixture.js?v=ux42-fix02-20261214-v1"></script>
+<script src="./ux42-latest-note-edit.js?v=ux42-fix02-20261214-v1"></script>
+</body></html>
