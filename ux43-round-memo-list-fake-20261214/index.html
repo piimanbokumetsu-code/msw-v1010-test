@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';connect-src 'none';img-src 'self' data:;object-src 'none';base-uri 'self';form-action 'none'">
+<title>UX43 回診メモ一覧：病室順・コンパクト・検索 架空テスト</title>
+<link rel="stylesheet" href="./ux27-integration.css?v=ux43-v1">
+<link rel="stylesheet" href="./ux37-round-note-a4.css?v=ux43-v1">
+<link rel="stylesheet" href="./ux43-round-daily-compact.css?v=ux43-v1">
+<style>
+:root{--ink:#173033;--line:#d9e4e4;--brand:#0f766e;--muted:#61757c}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#edf5f6;color:var(--ink)}
+header{padding:13px 15px;background:#fff;border-bottom:1px solid #cadce3}
+header h1{font-size:19px;margin:0 0 5px}
+header p{margin:0;font-size:12px;line-height:1.5}
+main{padding:10px;max-width:850px;margin:auto}
+.test-instructions{padding:11px 13px;margin-bottom:11px;background:#fff;border:1px solid #cddde5;border-radius:9px;font-size:13px;line-height:1.6}
+.btn{border:0;border-radius:8px;padding:9px 12px;background:#0f766e;color:#fff;font-weight:700;font-size:14px;min-height:42px}
+.btn.secondary{background:#fff;color:#285361;border:1px solid #b5cbd2}
+.kpis{display:grid;background:#fff;padding:12px;margin:10px 0}
+.santherese-nav{display:flex;padding:10px;background:#fff}
+.toolbar{display:flex;gap:7px;background:#fff;margin:8px 0;padding:8px;border:1px solid #d2e2e7;border-radius:8px}
+.toolbar input{min-width:100px;flex:1;font-size:16px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.hero h2{font-size:19px;margin:0}
+#patientList{padding:10px;background:#fff}
+.ux27-daily{background:#fff;border:1px solid #cadce3;border-radius:11px}
+.ux27-daily-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ux27-entry{display:grid;grid-template-columns:54px minmax(0,1fr) auto}
+.ux37-edit-note{padding:7px;border:1px solid #aacad7;border-radius:7px;background:#e9f6ff;color:#174e63;font-weight:700;font-size:13px}
+@media print{body{display:none!important}}
+</style>
+</head>
+<body>
+<header><h1>UX43｜回診メモ一覧の改善（架空テスト）</h1>
+<p>すべて架空患者・架空メモ。通信・保存なし。本番の患者データには触れません。</p></header>
+<div id="app"><main id="main">
+<div class="test-instructions"><strong>確認ポイント：</strong>病室順が 201-2 → 202-1 → 203-7 → 205-2 → ICU1-3 → 未配置 になり、カードがコンパクトで全文が読めること。上の「回診メモ検索」で「転院」と入力すると205-2だけ表示されること。元の患者一覧検索は回診メモ一覧では表示されません。</div>
+</main></div>
+<script src="./fixture.js?v=ux43-v1"></script>
+<script src="./ux43-round-daily-compact.js?v=ux43-v1"></script>
+</body></html>
