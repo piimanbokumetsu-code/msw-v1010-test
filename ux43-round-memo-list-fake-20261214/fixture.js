@@ -41,11 +41,13 @@ function dailyMarkup(){
 }
 function base(){
  const main=$('main');
+ const instructions=main.querySelector('.test-instructions');
  main.innerHTML='<div class="hero"><h2>入院患者（架空）</h2><button type="button" class="btn" id="ux43OpenDaily">🗓 回診メモ一覧</button></div>'+
  '<div class="kpis">架空患者件数（この欄は日別表示中は非表示）</div>'+
  '<div class="santherese-nav">架空サブメニュー</div>'+
  '<div class="toolbar patient-search-toolbar"><input type="search" id="q" placeholder="漢字・フリガナ・ベッド番号で検索（患者一覧専用）"><button type="button" class="btn secondary">消去</button></div>'+
  '<div id="patientList">架空の患者一覧エリア</div>';
+ if(instructions)main.prepend(instructions);
  $('ux43OpenDaily').onclick=showDaily;
  showDaily();
 }
