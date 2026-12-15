@@ -16,7 +16,7 @@ const items=[
  panel('セキュリティ',row('自動ロック','無操作時に暗証画面へ戻ります。',null)+
  '<div class="settings-row"><label>自動ロック時間　<select id="autolock" disabled><option>5分</option></select></label></div>'+
  row('暗証を変更','現在の暗証を確認して変更','changePin')),
- panel('必要時のみ：手動バックアップ',row('暗号化バックアップ','患者・薬剤・写真など。保護すべき重要な機能。','backup')+
+ panel('必要時のみ：手動バックアップ',row('暗号化バックアップ','従来の写真付き.mswdb形式（120MB上限）。機能は残します。','backup')+
  row('ファイルへの保存確認','実物を確認する操作','backupVerified')+
  row('バックアップ復元','復元機能は維持する','restore')),
  panel('端末保存',row('保存領域','使用容量と端末の保存状態','persist')),
