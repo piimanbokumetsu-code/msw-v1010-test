@@ -9,12 +9,12 @@ Promise.all(["candidate-index.txt","candidate-sw.txt"].map(function(path){
 })).then(function(contents){
  var html=contents[0],sw=contents[1];
  var checks=[
-  !/ux41-geometry-diagnostic\\.(js|css)/.test(html),
-  !/ux41-geometry-diagnostic\\.(js|css)/.test(sw),
-  /ux41-fix16-diagnosis-row-stability\\.css/.test(html),
-  /ux41-fix16-diagnosis-row-stability\\.css/.test(sw),
-  /ux45-topbar-single-row\\.css/.test(html),
-  /app\\.js\\?v=/.test(html),
+  !/ux41-geometry-diagnostic\.(js|css)/.test(html),
+  !/ux41-geometry-diagnostic\.(js|css)/.test(sw),
+  /ux41-fix16-diagnosis-row-stability\.css/.test(html),
+  /ux41-fix16-diagnosis-row-stability\.css/.test(sw),
+  /ux45-topbar-single-row\.css/.test(html),
+  /app\.js\?v=/.test(html),
   /20261215-ux46-remove-geometry-diagnostic-v1/.test(sw)
  ];
  var ok=checks.every(Boolean);
