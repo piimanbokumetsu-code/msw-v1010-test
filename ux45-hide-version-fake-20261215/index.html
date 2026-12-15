@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>UX45-FIX01 MSW患者管理 実務試用版を上部から非表示・架空表示確認</title>
+<link rel="stylesheet" href="./styles.css?v=ux45-fix01-20261215-v2">
+<link rel="stylesheet" href="./ux21-screen-viewport.css?v=ux45-fix01-20261215-v2">
+<link rel="stylesheet" href="./ux45-topbar-single-row.css?v=ux45-fix01-20261215-v2">
+<style>
+body{background:#eaf2f4}
+.demo-page{max-width:1050px;margin:auto;padding:12px}
+.demo-note{padding:12px 14px;border-radius:9px;background:#fff;border:1px solid #d3e0e7;font-size:13px;line-height:1.6;margin-bottom:15px}
+.demo-page h1{font-size:18px;margin:0 0 6px}
+.demo-page h2{font-size:14px;margin:15px 0 6px}
+.demo-frame{background:#fff;border:1px solid #b8d1da;border-radius:9px;overflow:hidden}
+.demo-frame .topbar{position:relative;top:auto}
+.demo-frame .shell{min-height:0;padding-bottom:0}
+.demo-below{padding:9px 12px;background:#f4f7f7;font-size:13px;color:#45616c}
+.demo-foot{font-size:12px;color:#496672;line-height:1.6;margin-top:15px}
+@media print{body{display:none!important}}
+</style></head><body>
+<main class="demo-page">
+<h1>UX45-FIX01｜上部の実務試用版表示をなくす（架空テスト）</h1>
+<div class="demo-note"><strong>確認すること：</strong>下の「修正後」で、上部から「実務試用版 Ver.～」の表示が消え、「MSW患者管理」「通信あり」「🔒」が横一列になること。上部の高さが修正前より低くなっていること。正式なバージョン情報は本番の設定画面にそのまま残ります。すべて架空の表示確認です。実患者データ・保存機能には接続しません。</div>
+<h2>修正前（現在の見出し表示）</h2>
+<div class="demo-frame before-frame"><div class="before-shell"><header class="topbar"><div class="brand">MSW患者管理</div><span class="pill">実務試用版 Ver.1.0.21-MVP01-sec13-RC3M-PILOT-BASIC-FIX1-RX02-NAVFIX1-JP01-RX046-PREP-KANA01</span><span class="pill">通信あり</span><div class="spacer"></div><button type="button" class="pill" disabled aria-label="架空ロック表示">🔒</button></header></div><div class="demo-below">患者一覧の開始位置（架空）</div></div>
+<h2>修正後（UX45-FIX01）</h2>
+<div class="demo-frame"><div class="shell"><header class="topbar"><div class="brand">MSW患者管理</div><span class="pill">実務試用版 Ver.1.0.21-MVP01-sec13-RC3M-PILOT-BASIC-FIX1-RX02-NAVFIX1-JP01-RX046-PREP-KANA01</span><span class="pill">通信あり</span><div class="spacer"></div><button type="button" class="pill" disabled aria-label="架空ロック表示">🔒</button></header></div><div class="demo-below">患者一覧の開始位置（架空）</div></div>
+<p class="demo-foot">修正後は<strong>同じ本番用CSS</strong>を適用。ロック操作や患者情報への接続はありません。ボタンは架空表示のため操作しません。Safariの実機表示を確認してね。</p>
+</main>
+</body></html>
