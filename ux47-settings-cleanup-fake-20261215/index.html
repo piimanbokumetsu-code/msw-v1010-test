@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>UX47 架空設定画面の整理案</title>
+<link rel="stylesheet" href="./styles.css?v=ux47-v1">
+<link rel="stylesheet" href="./ux47-settings-grouping.css?v=ux47-v1">
+<style>
+ .ux47-test-banner{padding:10px 12px;background:#e9f6f4;border-bottom:1px solid #b9d9d2;font-size:13px;line-height:1.6}
+ .ux47-test-banner strong{display:block}
+ .ux47-check{margin:12px 12px 0;padding:10px;border-radius:8px;background:#fff;border:1px solid #c7d8d8;font-size:12px}
+ .ux47-check.ok{border-color:#7dbd9b;color:#175e47}
+ .ux47-check.error{border-color:#dc8a8a;color:#903232}
+ .panel .btn:disabled{opacity:.75;background:#eaf2f1;color:#4c6564;cursor:default}
+ select:disabled{opacity:1;color:#4c6564}
+ @media print{body{display:none!important}}
+</style>
+</head>
+<body>
+<div class="ux47-test-banner"><strong>UX47 設定画面の整理案（架空表示）</strong>
+下には実際の設定項目名を使った画面の試作品を表示しています。個人情報・患者データの取得や保存は一切ありません。操作ボタンはすべて無効です。開閉できるのは「詳細・保守」の部分だけです。</div>
+<div id="ux47Result" class="ux47-check">画面の配置を確認中…</div>
+<div class="shell"><main id="main" class="content"></main></div>
+<script src="./fake-settings.js?v=ux47-v1"></script>
+<script src="./ux47-settings-grouping.js?v=ux47-v1"></script>
+<script src="./fake-boot.js?v=ux47-v1"></script>
+</body></html>
