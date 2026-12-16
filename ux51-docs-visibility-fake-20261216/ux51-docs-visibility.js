@@ -7,6 +7,41 @@
  const leftSelector='#modal #tabbody.ux33-layout-ready .basic-information > details.basic-extra';
  const foldSelector=rightSelector+','+leftSelector;
  function closedClass(fold){return fold.matches(leftSelector)?'ux51-extra-closed':'ux51-docs-closed'}
+ // The memo panel is replaced after saving. Measure the new summary again,
+ // keeping its content inside the flex-allocated box even during direct editing.
+ let observedRight=null, latestSummary=null, memoObserver=null, summaryObserver=null, measureQueued=false;
+ function measureLatest(){
+  measureQueued=false;
+  if(!observedRight?.isConnected)return;
+  const summary=observedRight.querySelector('#ux27Panel > .ux33-latest-details > summary');
+  if(summary!==latestSummary){
+   summaryObserver?.disconnect();
+   latestSummary=summary;
+   if(summary)summaryObserver?.observe(summary);
+  }
+  if(!summary)return;
+  const height=Math.ceil(summary.getBoundingClientRect().height);
+  if(height>0)summary.parentElement.style.setProperty('--ux51-latest-summary-h',height+'px');
+ }
+ function scheduleMeasure(){
+  if(measureQueued)return;
+  measureQueued=true;
+  requestAnimationFrame(measureLatest);
+ }
+ function observeMemo(){
+  const right=document.querySelector('#modal #tabbody.ux33-layout-ready #ux33RoundColumn');
+  if(right!==observedRight){
+   memoObserver?.disconnect();summaryObserver?.disconnect();latestSummary=null;
+   observedRight=right;
+   if(right){
+    if(typeof ResizeObserver==='function')summaryObserver=new ResizeObserver(scheduleMeasure);
+    memoObserver=new MutationObserver(scheduleMeasure);
+    memoObserver.observe(right,{childList:true,subtree:true});
+   }
+  }
+  scheduleMeasure();
+ }
+ window.addEventListener('resize',scheduleMeasure,{passive:true});
  function setup(){
   for(const fold of document.querySelectorAll(foldSelector)){
    const column=fold.parentElement;
@@ -23,6 +58,7 @@
    address.setAttribute('aria-describedby',ids.join(' '));
    address.setAttribute('title',hint.textContent.trim());
   }
+  observeMemo();
   const status=document.querySelector('#modal #tabbody.ux33-layout-ready #ux33RoundColumn #ux27Status');
   // Suppress only the initial boilerplate, not unavailable/recording/save/error messages.
   if(status&&!status.hasAttribute('data-kind')&&status.textContent.trim().startsWith('丸枠マイクは1回タップで開始・再タップで停止。')){
