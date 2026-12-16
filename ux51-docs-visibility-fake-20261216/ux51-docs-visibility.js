@@ -12,6 +12,17 @@
    const column=fold.parentElement;
    column.classList.toggle(closedClass(fold),!fold.open);
   }
+  // Keep the city-only warning associated with the existing field, without using a footer row.
+  const info=document.querySelector('#modal #tabbody.ux33-layout-ready .basic-information');
+  const hint=info?.querySelector('.basic-private-hint');
+  const address=info?.querySelector('[data-field="市町村"]');
+  if(hint&&address){
+   hint.id='ux51AddressHint';
+   const ids=(address.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+   if(!ids.includes(hint.id))ids.push(hint.id);
+   address.setAttribute('aria-describedby',ids.join(' '));
+   address.setAttribute('title',hint.textContent.trim());
+  }
   const status=document.querySelector('#modal #tabbody.ux33-layout-ready #ux33RoundColumn #ux27Status');
   // Suppress only the initial boilerplate, not unavailable/recording/save/error messages.
   if(status&&!status.hasAttribute('data-kind')&&status.textContent.trim().startsWith('丸枠マイクは1回タップで開始・再タップで停止。')){
