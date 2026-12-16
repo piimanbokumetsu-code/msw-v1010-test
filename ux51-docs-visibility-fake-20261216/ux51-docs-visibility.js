@@ -13,6 +13,13 @@
  function measureLatest(){
   measureQueued=false;
   if(!observedRight?.isConnected)return;
+  const status=observedRight.querySelector('#ux27Panel > #ux27Status');
+  if(status){
+   // Only the ordinary successful-save confirmation may be compressed.
+   // Speech results, errors, and other live messages remain unchanged.
+   const saved=status.dataset.kind==='ok'&&status.textContent.trim()==='保存しました。既存の暗号化保存データに追記されています。';
+   status.classList.toggle('ux51-saved-status',saved);
+  }
   const summary=observedRight.querySelector('#ux27Panel > .ux33-latest-details > summary');
   if(summary!==latestSummary){
    summaryObserver?.disconnect();

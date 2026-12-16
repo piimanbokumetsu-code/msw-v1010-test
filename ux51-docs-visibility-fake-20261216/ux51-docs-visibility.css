@@ -46,7 +46,7 @@
   flex-shrink:0;
  }
  #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel > .ux33-latest-details[open]{
-  flex:1 1 160px;min-height:135px;position:relative;overflow:hidden;
+  flex:1 1 160px;min-height:calc(var(--ux51-latest-summary-h,34px) + 72px);position:relative;overflow:hidden;
  }
  #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel > .ux33-latest-details[open] .ux27-latest{
   /* FIX05: use measured summary height, not a percentage of a content-sized detail. */
@@ -61,6 +61,17 @@
   flex:1 1 58px;height:auto!important;max-height:none!important;
  }
  #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel > #ux27Text{
-  flex:1 1 100px;min-height:72px;max-height:none;
+  flex:1 1 100px;min-height:54px;max-height:none;
+ }
+}
+
+/* UX51 FIX06: reserve the history summary by allowing both text areas to
+   shrink after saving. Keep the save confirmation visible on one line. */
+@media screen and (min-width:691px){
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel > #ux27Status.ux51-saved-status[data-kind="ok"]{
+  margin:3px 0;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ }
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel > #ux27History:not([open]){
+  flex:0 0 auto;
  }
 }
