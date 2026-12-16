@@ -14,3 +14,19 @@
  }
  #modal #tabbody.ux33-layout-ready #ux33RoundColumn > .ux33-docs-fold{flex:0 0 auto}
 }
+
+/* UX51 FIX01: reserve the left collapsed row and privacy note inside its own pane. */
+@media screen and (min-width:691px){
+ #modal #tabbody.ux33-layout-ready .basic-information.ux51-extra-closed{
+  display:flex;flex-direction:column;min-height:0;overflow-y:hidden;
+ }
+ #modal #tabbody.ux33-layout-ready .basic-information.ux51-extra-closed > .basic-form-rows{
+  flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+ }
+ #modal #tabbody.ux33-layout-ready .basic-information > .basic-extra{
+  flex:0 0 auto;margin-top:4px;padding-top:3px;
+ }
+ #modal #tabbody.ux33-layout-ready .basic-information > .basic-private-hint{
+  flex:0 0 auto;margin-top:3px;
+ }
+}

@@ -3,13 +3,16 @@
  'use strict';
  if(window.__UX51_DOCS_VISIBILITY__)return;
  window.__UX51_DOCS_VISIBILITY__=true;
- const foldSelector='#modal #tabbody.ux33-layout-ready #ux33RoundColumn > details.ux33-docs-fold';
+ const rightSelector='#modal #tabbody.ux33-layout-ready #ux33RoundColumn > details.ux33-docs-fold';
+ const leftSelector='#modal #tabbody.ux33-layout-ready .basic-information > details.basic-extra';
+ const foldSelector=rightSelector+','+leftSelector;
+ function closedClass(fold){return fold.matches(leftSelector)?'ux51-extra-closed':'ux51-docs-closed'}
  function setup(){
-  const fold=document.querySelector(foldSelector);
-  if(!fold)return;
-  const column=fold.parentElement;
-  column.classList.toggle('ux51-docs-closed',!fold.open);
-  const status=column.querySelector('#ux27Status');
+  for(const fold of document.querySelectorAll(foldSelector)){
+   const column=fold.parentElement;
+   column.classList.toggle(closedClass(fold),!fold.open);
+  }
+  const status=document.querySelector('#modal #tabbody.ux33-layout-ready #ux33RoundColumn #ux27Status');
   // Suppress only the initial boilerplate, not unavailable/recording/save/error messages.
   if(status&&!status.hasAttribute('data-kind')&&status.textContent.trim().startsWith('丸枠マイクは1回タップで開始・再タップで停止。')){
    status.classList.add('ux51-static-status');
@@ -36,7 +39,7 @@
   const fold=event.target;
   if(!fold?.matches?.(foldSelector))return;
   const column=fold.parentElement;
-  column.classList.toggle('ux51-docs-closed',!fold.open);
+  column.classList.toggle(closedClass(fold),!fold.open);
   if(!fold.open){column.scrollTop=0;return;}
   // Run after layout; native <details> behavior and all existing child controls remain intact.
   requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(fold,column)));
