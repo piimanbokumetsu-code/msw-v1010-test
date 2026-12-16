@@ -6,6 +6,7 @@
  const rightSelector='#modal #tabbody.ux33-layout-ready #ux33RoundColumn > details.ux33-docs-fold';
  const leftSelector='#modal #tabbody.ux33-layout-ready .basic-information > details.basic-extra';
  const foldSelector=rightSelector+','+leftSelector;
+ const historySelector='#modal #tabbody.ux33-layout-ready #ux33RoundColumn #ux27Panel > details#ux27History';
  function closedClass(fold){return fold.matches(leftSelector)?'ux51-extra-closed':'ux51-docs-closed'}
  // The memo panel is replaced after saving. Measure the new summary again,
  // keeping its content inside the flex-allocated box even during direct editing.
@@ -76,7 +77,8 @@
   if(!fold.isConnected||!fold.open||column!==fold.parentElement)return;
   const root=column.closest('#tabbody');
   const scrollable=el=>el&&el.clientHeight>0&&el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY);
-  const scroller=scrollable(column)?column:scrollable(root)?root:null;
+  const right=column.closest('#ux33RoundColumn');
+  const scroller=scrollable(column)?column:scrollable(right)?right:scrollable(root)?root:null;
   if(!scroller)return;
   const view=scroller.getBoundingClientRect(),section=fold.getBoundingClientRect();
   const top=view.top+scroller.clientTop+5,bottom=view.top+scroller.clientTop+scroller.clientHeight-5;
@@ -91,6 +93,19 @@
  }
  document.addEventListener('toggle',event=>{
   const fold=event.target;
+  // History stays in its original panel. Reuse the same fit-or-top-align
+  // rule as the document fold, including long admissions with many notes.
+  if(fold?.matches?.(historySelector)){
+   const panel=fold.parentElement;
+   if(!fold.open){
+    panel.scrollTop=0;
+    const right=panel.closest('#ux33RoundColumn');
+    if(right?.classList.contains('ux51-docs-closed'))right.scrollTop=0;
+    return;
+   }
+   requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(fold,panel)));
+   return;
+  }
   if(!fold?.matches?.(foldSelector))return;
   const column=fold.parentElement;
   column.classList.toggle(closedClass(fold),!fold.open);
