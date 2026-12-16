@@ -35,3 +35,30 @@
  /* Visually remove the footer; retain its text for the address control's accessible description. */
  #modal #tabbody.ux33-layout-ready .basic-information > .basic-private-hint{display:none!important}
 }
+
+/* UX51 FIX04: use spare right-column height for the two memo areas.
+   Keep the document summary visible, retain all controls and internal scrolling. */
+@media screen and (min-width:691px){
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed > #ux27Panel{
+  flex:1 1 auto!important;display:flex;flex-direction:column;min-height:0;
+ }
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed > #ux27Panel > *{
+  flex-shrink:0;
+ }
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel > .ux33-latest-details[open]{
+  flex:1 1 auto;min-height:135px;
+ }
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel > .ux33-latest-details[open] .ux27-latest{
+  box-sizing:border-box;height:calc(100% - 43px);min-height:90px;max-height:none!important;
+  overflow-y:auto;display:flex;flex-direction:column;
+ }
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel .ux27-latest > *{
+  flex-shrink:0;
+ }
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel .ux27-latest textarea.ux42-inline-note{
+  flex:1 1 auto;max-height:none!important;
+ }
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed #ux27Panel > #ux27Text{
+  flex:1 1 auto;min-height:72px;max-height:none;
+ }
+}
