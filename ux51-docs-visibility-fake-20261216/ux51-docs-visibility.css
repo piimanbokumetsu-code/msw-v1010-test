@@ -1,0 +1,16 @@
+/* UX51: hide only the initial explanatory block, retain live feedback. */
+@media screen{
+ #modal #ux33RoundColumn #ux27Status.ux51-static-status:not([data-kind]){display:none!important}
+ /* Retain the essential offline-use reminder inside the existing mic button, not below it. */
+ #modal #ux33RoundColumn #ux27Start[data-mic-state="idle"]:not(:disabled) .ux39-voice-label::after{
+  content:"通信OFFで使用";display:block;font-size:10px;font-weight:600;line-height:1.25;color:inherit;
+ }
+}
+@media screen and (min-width:691px){
+ /* A closed document row remains visible. Only the memo pane scrolls if space is tight. */
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed{overflow-y:hidden}
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn.ux51-docs-closed > #ux27Panel{
+  flex:0 1 auto!important;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+ }
+ #modal #tabbody.ux33-layout-ready #ux33RoundColumn > .ux33-docs-fold{flex:0 0 auto}
+}
