@@ -25,7 +25,9 @@
       '#patientDrugResults .ux53CandidateRow>.patient-med-hit{min-width:0;cursor:pointer;border:0;padding:6px 2px;}', 
       '#patientDrugResults .ux53CandidateRow>.patient-med-hit:focus-visible{outline:2px solid #178c81;outline-offset:2px;border-radius:6px;}', 
       '#patientDrugResults .ux53HiddenChoice{display:none!important;}', 
-      '#patientDrugResults .ux53CandidateRow>.rx050MasterEdit{display:block;margin:0;min-width:64px;min-height:44px;white-space:nowrap;text-align:center;}}',
+      '#patientDrugResults .ux53EditActions{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:98px;min-width:98px;}', 
+      '#patientDrugResults .ux53EditActions>.rx050MasterPill{margin:0;padding:3px 4px;font-size:11px;white-space:nowrap;text-align:center;}', 
+      '#patientDrugResults .ux53EditActions>.rx050MasterEdit{display:block;margin:0;min-width:64px;min-height:44px;white-space:nowrap;text-align:center;}}',
       '#rx050ReturnPanel{padding:11px 13px;margin:8px 0 12px;background:#eef8f6;border:1px solid #a5d5cc;border-radius:10px;}',
       '#rx050ReturnPanel button{min-height:44px;white-space:normal;}'
     ].join('\n');
@@ -50,20 +52,27 @@
       row.className='ux53CandidateRow';
       const kind=choice.classList.contains('rx045Choose')?choice.dataset.kind:choice.dataset.ux17Kind;
       if(kind==='generic')row.classList.add('ux53GenericRow');
+      const actions=document.createElement('div');
+      actions.className='ux53EditActions';
       if(master.ux05ReviewDone!==true){
         row.classList.add('rx050PendingMaster');
-        if(title){
-          const pill=document.createElement('span');
-          pill.className='rx050MasterPill';
-          pill.textContent='マスター要確認';
-          title.insertAdjacentElement('afterend',pill);
-        }
+        const pill=document.createElement('span');
+        pill.className='rx050MasterPill';
+        pill.textContent='マスター要確認';
+        actions.appendChild(pill);
+      }
+      // Remove redundant visible brand numbering; the hidden choice's explicit
+      // identity and the selection wizard's brand label are preserved.
+      card.querySelector('.rx045Badge')?.remove();
+      if(card.classList.contains('ux17-generic-candidate')){
+        const desc=card.querySelector('p.notice');
+        if(desc)desc.textContent=desc.textContent.replace(/^後発品(?:[①-⑳]|\d+) ／ /,'');
       }
       // The original selection control holds the explicit brand identity
       // used by the existing delegated wizard. Hide only its presentation.
       choice.hidden=true;choice.classList.add('ux53HiddenChoice');
       card.tabIndex=0;card.setAttribute('role','button');
-      card.setAttribute('aria-label',(title?.textContent||'薬剤')+'を選定');
+      card.setAttribute('aria-label',(title?.textContent||'薬剤')+(kind==='generic'?'（後発品）':'（先発品）')+'を選定');
       card.addEventListener('keydown',event=>{
         if(event.key!=='Enter'&&event.key!==' ')return;
         event.preventDefault();card.click();
@@ -76,7 +85,8 @@
       edit.setAttribute('aria-label',(title?.textContent||'薬剤')+'の薬情マスターを編集');
       edit.addEventListener('click',()=>openMaster(index,master));
       card.insertAdjacentElement('beforebegin',row);
-      row.append(card,edit);
+      actions.appendChild(edit);
+      row.append(card,actions);
     }
   }
   function clearPending(){pending=null;editorTouched=false;}
