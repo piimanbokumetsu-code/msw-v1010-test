@@ -21,6 +21,7 @@
       '#patientDrugResults .rx050PendingMaster{background:#fff5e6!important;border:2px solid #e9ae5a!important;border-radius:10px;padding:9px;}',
       '#patientDrugResults .rx050MasterPill{font-size:12px;font-weight:700;border:1px solid #d9a367;border-radius:99px;padding:3px 9px;background:#fff0d5;color:#85501b;margin-left:8px;}',
       '@media screen{#patientDrugResults .ux53CandidateRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0;min-width:0;}', 
+      '#patientDrugResults .ux53CandidateRow.ux53GenericRow{margin-inline-start:20px;}',
       '#patientDrugResults .ux53CandidateRow>.patient-med-hit{min-width:0;cursor:pointer;border:0;padding:6px 2px;}', 
       '#patientDrugResults .ux53CandidateRow>.patient-med-hit:focus-visible{outline:2px solid #178c81;outline-offset:2px;border-radius:6px;}', 
       '#patientDrugResults .ux53HiddenChoice{display:none!important;}', 
@@ -47,6 +48,8 @@
       const title=card.querySelector('strong');
       const row=document.createElement('div');
       row.className='ux53CandidateRow';
+      const kind=choice.classList.contains('rx045Choose')?choice.dataset.kind:choice.dataset.ux17Kind;
+      if(kind==='generic')row.classList.add('ux53GenericRow');
       if(master.ux05ReviewDone!==true){
         row.classList.add('rx050PendingMaster');
         if(title){
