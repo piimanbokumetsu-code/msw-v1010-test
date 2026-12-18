@@ -24,6 +24,14 @@
       '#patientDrugResults .ux53CandidateRow.ux53GenericRow{margin-inline-start:20px;margin-block-start:6px;background:#e9f5ff!important;border:1px solid #a4c9e4!important;border-radius:9px;}',
       '#patientDrugResults .ux53CandidateRow>.patient-med-hit{min-width:0;cursor:pointer;border:0;padding:6px 2px;}', 
       '#patientDrugResults .ux53CandidateRow>.patient-med-hit:focus-visible{outline:2px solid #178c81;outline-offset:2px;border-radius:6px;}', 
+      '#modal #patientDrugResults .ux53CandidateInfo{display:grid;grid-template-columns:minmax(100px, 1fr) minmax(0, 2fr);align-items:start;gap:12px;width:100%;}', 
+      '#modal #patientDrugResults .ux53CandidateInfo>strong{font-size:20px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;}', 
+      '#modal #patientDrugResults .ux53CandidateDetails{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 12px;min-width:0;font-size:13px;line-height:1.4;}', 
+      '#modal #patientDrugResults .ux53PricePair{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere;}', 
+      '#modal #patientDrugResults .ux53Strength{font-weight:600;}', 
+      '#modal #patientDrugResults .ux53Price{color:var(--muted);}', 
+      '#modal #patientDrugResults .ux53Effect{flex:1 1 120px;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;}', 
+      '@media(max-width:600px){#modal #patientDrugResults .ux53CandidateInfo{grid-template-columns:minmax(0,1fr);gap:5px;}}',
       '#patientDrugResults .ux53HiddenChoice{display:none!important;}', 
       '#patientDrugResults .ux53EditActions{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:98px;min-width:98px;}', 
       '#patientDrugResults .ux53EditActions>.rx050MasterPill{margin:0;padding:3px 4px;font-size:11px;white-space:nowrap;text-align:center;}', 
@@ -32,6 +40,47 @@
       '#rx050ReturnPanel button{min-height:44px;white-space:normal;}'
     ].join('\n');
     document.head.appendChild(style);
+  }
+  // Display-only: retain each brand's own validated strength/price pair.
+  function layoutCandidate(card,title,master,kind,brandIndex){
+    const info=title?.parentElement;
+    if(!info||!Number.isSafeInteger(brandIndex))return;
+    const price=window.RX045.pricesFor(master,kind,brandIndex);
+    const details=document.createElement('div');
+    details.className='ux53CandidateDetails';
+    if(price?.displayRows?.length){
+      for(const item of price.displayRows){
+        const pair=document.createElement('div');
+        pair.className='ux53PricePair';
+        const strength=document.createElement('span');
+        strength.className='ux53Strength';
+        strength.textContent=item.strength;
+        const value=document.createElement('span');
+        value.className='ux53Price';
+        value.textContent=item.price?item.price+'円':'薬価未入力';
+        pair.append(strength,value);
+        details.append(pair);
+      }
+    }else{
+      const fallback=document.createElement('span');
+      fallback.className='ux53Price';
+      fallback.textContent=price?.preview||'規格・薬価未登録';
+      details.append(fallback);
+    }
+    // The master group already supplies the effect on the originator row.
+    // Keep each generic's own strength and price even when they differ.
+    if(kind==='original'){
+      const effect=typeof medEffectAndGenerics==='function'
+        ?medEffectAndGenerics(master).effect:String(master['薬効']||'').trim();
+      if(effect){
+        const node=document.createElement('span');
+        node.className='ux53Effect';
+        node.textContent=effect;
+        details.append(node);
+      }
+    }
+    info.classList.add('ux53CandidateInfo');
+    info.replaceChildren(title,details);
   }
   function decorateResults(){
     if(!key||!state||!selectedPatient||activeTab!=='medications')return;
@@ -63,11 +112,8 @@
       }
       // Remove redundant visible brand numbering; the hidden choice's explicit
       // identity and the selection wizard's brand label are preserved.
-      card.querySelector('.rx045Badge')?.remove();
-      if(card.classList.contains('ux17-generic-candidate')){
-        const desc=card.querySelector('p.notice');
-        if(desc)desc.textContent=desc.textContent.replace(/^後発品(?:[①-⑳]|\d+) ／ /,'');
-      }
+      const brandIndex=Number(choice.classList.contains('rx045Choose')?choice.dataset.brand:choice.dataset.ux17Brand);
+      layoutCandidate(card,title,master,kind,brandIndex);
       // The original selection control holds the explicit brand identity
       // used by the existing delegated wizard. Hide only its presentation.
       choice.hidden=true;choice.classList.add('ux53HiddenChoice');

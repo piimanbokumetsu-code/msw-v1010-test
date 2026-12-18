@@ -84,13 +84,13 @@
       // original/generic. Only confirmed positive values form suggestions.
       const list=rows.filter(r=>r.price).map(r=>r.strength+'('+r.price+')').join('');
       if(list.length>650)return {text:'',preview:'規格が多いため薬価候補を手動確認'};
-      return {text:list,preview:rows.length
+      return {text:list,displayRows:rows,preview:rows.length
         ?rows.map(r=>r.strength+'：'+(r.price?r.price+'円':'薬価未入力')).join(' ／ ')
         :'規格・薬価未登録'};
     }
     if(kind==='original'&&brandIndex===0&&brand.raw){
       const conservative=typeof medPriceChoices==='function'?medPriceChoices(brand.raw):[];
-      return {text:brand.raw,preview:conservative.length?
+      return {text:brand.raw,displayRows:conservative.map(r=>({strength:name(r.strength),price:name(r.unitPrice)})),preview:conservative.length?
         conservative.map(r=>name(r.strength)+'：'+name(r.unitPrice)+'円').join(' ／ '):
         '旧薬価データ（規格・価格は手動確認）'};
     }
