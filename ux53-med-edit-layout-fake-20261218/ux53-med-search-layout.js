@@ -16,8 +16,12 @@
   }
   input.setAttribute('aria-label','薬剤名・分類・薬効で検索');
   input.placeholder='薬剤を検索';
-  // Only remove the idle explanatory sentence. Keep result warnings,
-  // no-match messages, and all real prescription confirmation UI.
+  // Keep the result list compact. The explicit prescription/brand safety
+  // confirmation is presented in the selection wizard, before saving.
+  // Keep no-match messages and all other warnings.
+  for(const notice of host.querySelectorAll(':scope > p.rx045Safety')){
+   if(notice.textContent.trim()==='処方の薬品名と一致する銘柄を選んでください。別銘柄への変更可否は判定せず、薬価・数量は自動確定しません。')notice.remove();
+  }
   if(!input.value.trim()){
    for(const notice of host.querySelectorAll(':scope > p.notice')){
     if(notice.textContent.trim()==='先発品名・後発品名で検索。薬剤マスターに登録済みの銘柄ごとに候補を表示します。')notice.remove();
