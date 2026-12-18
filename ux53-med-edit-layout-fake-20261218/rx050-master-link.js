@@ -68,18 +68,16 @@
       fallback.textContent=price?.preview||'規格・薬価未登録';
       details.append(fallback);
     }
-    // The master group already supplies the effect on the originator row.
-    // Keep each generic's own strength and price even when they differ.
-    if(kind==='original'){
-      const effect=typeof medEffectAndGenerics==='function'
-        ?medEffectAndGenerics(master).effect:String(master['薬効']||'').trim();
-      if(effect){
-        const node=document.createElement('span');
-        node.className='ux53Effect';
-        node.textContent=effect;
-        details.append(node);
-      }
-    }
+    // Both brand types show the classification and effect recorded in
+    // their existing master group, not independently verified indications.
+    // Strength and price remain specific to the selected brand.
+    const classification=String(master['医薬品分類']||'').trim();
+    const effect=typeof medEffectAndGenerics==='function'
+      ?medEffectAndGenerics(master).effect:String(master['薬効']||'').trim();
+    const node=document.createElement('span');
+    node.className='ux53Effect';
+    node.textContent=(classification||'分類未登録')+' ／ '+(effect||'薬効未登録');
+    details.append(node);
     info.classList.add('ux53CandidateInfo');
     info.replaceChildren(title,details);
   }
