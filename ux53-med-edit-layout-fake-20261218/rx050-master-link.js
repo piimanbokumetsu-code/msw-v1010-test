@@ -186,7 +186,7 @@
       if(!masterName)return;
       input.value=masterName;
       if(typeof drawDrugs==='function')drawDrugs();
-      const q=masterName.toLowerCase();
+      const q=rx038MasterSearchNormalize(masterName);
       const visible=(state.drugs||[]).map((drug,i)=>({drug,i}))
         .filter(({drug})=>!q||rx038MasterSearchText(drug).includes(q)).slice(0,100);
       const position=visible.findIndex(row=>row.i===index&&row.drug===master);
